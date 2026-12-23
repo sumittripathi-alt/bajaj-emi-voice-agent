@@ -1,0 +1,124 @@
+{
+  "note": "api_token is a placeholder. The class key is only in Bolna.",
+  "custom_functions": [
+    {
+      "name": "verify_loan",
+      "description": "Call this only when the borrower has said BOTH a loan ID AND a full date of birth, with day, month and year, in this call. If the date of birth has not been said yet, do not call it. Ask for it instead. Never send a guessed, empty, placeholder or example date. Do not call it for anyone who is not the borrower. Call it again when the borrower gives the date again or corrects a detail, or once after a system error. Share no loan detail until verified is true.",
+      "pre_call_message": {
+        "en": "One moment.",
+        "hi": "एक मिनट।"
+      },
+      "parameters": {
+        "type": "object",
+        "required": [
+          "loan_id",
+          "dob"
+        ],
+        "properties": {
+          "loan_id": {
+            "type": "string",
+            "description": "The loan ID the borrower said, always sent as LN- and its six digits. If they say only the digits, put LN- in front."
+          },
+          "dob": {
+            "type": "string",
+            "description": "The date of birth the borrower said in this call, converted to YYYY-MM-DD. Never guess it and never leave it empty. If the borrower has not said it yet, do not call this tool."
+          }
+        }
+      },
+      "key": "custom_task",
+      "value": {
+        "method": "GET",
+        "param": {
+          "loan_id": "%(loan_id)s",
+          "dob": "%(dob)s"
+        },
+        "url": "https://api-production-ace1b4c4.up.railway.app/v1/bank/loans",
+        "api_token": "YOUR_CLASS_KEY",
+        "headers": {}
+      }
+    },
+    {
+      "name": "record_promise_to_pay",
+      "description": "Call this only when all of these are true: verified is true, the status is due or overdue, you read back the exact amount and date, and the borrower then said a clear yes. \"Maybe\", \"hmm\" or silence is not a yes. Do not call it for a date before today or after 2027-01-04. If the borrower changes the amount or date, read both back again first. Call it once. Never repeat it after an error.",
+      "pre_call_message": {
+        "en": "One moment.",
+        "hi": "एक मिनट।"
+      },
+      "parameters": {
+        "type": "object",
+        "required": [
+          "loan_id",
+          "promised_date",
+          "amount"
+        ],
+        "properties": {
+          "loan_id": {
+            "type": "string",
+            "description": "The verified loan ID from this call."
+          },
+          "promised_date": {
+            "type": "string",
+            "description": "The date the borrower agreed to, as YYYY-MM-DD."
+          },
+          "amount": {
+            "type": "string",
+            "description": "The rupee amount the borrower agreed to, digits only, no commas. More than zero and never more than the EMI."
+          }
+        }
+      },
+      "key": "custom_task",
+      "value": {
+        "method": "POST",
+        "param": {
+          "loan_id": "%(loan_id)s",
+          "promised_date": "%(promised_date)s",
+          "amount": "%(amount)s"
+        },
+        "url": "https://api-production-ace1b4c4.up.railway.app/v1/bank/promise-to-pay",
+        "api_token": "YOUR_CLASS_KEY",
+        "headers": {}
+      }
+    },
+    {
+      "name": "send_payment_link",
+      "description": "Call this only when all of these are true: verified is true, the status is due or overdue, you said the exact amount, and the borrower then said a clear yes to a link. Do not call it for a question about links. Call it once. Never repeat it after an error. Never read the url aloud.",
+      "pre_call_message": {
+        "en": "One moment.",
+        "hi": "एक मिनट।"
+      },
+      "parameters": {
+        "type": "object",
+        "required": [
+          "loan_id",
+          "amount"
+        ],
+        "properties": {
+          "loan_id": {
+            "type": "string",
+            "description": "The verified loan ID from this call."
+          },
+          "amount": {
+            "type": "string",
+            "description": "The rupee amount the borrower confirmed, digits only, no commas. More than zero and never more than the EMI."
+          }
+        }
+      },
+      "key": "custom_task",
+      "value": {
+        "method": "POST",
+        "param": {
+          "loan_id": "%(loan_id)s",
+          "amount": "%(amount)s"
+        },
+        "url": "https://api-production-ace1b4c4.up.railway.app/v1/bank/payment-links",
+        "api_token": "YOUR_CLASS_KEY",
+        "headers": {}
+      }
+    }
+  ],
+  "transfer_call": {
+    "type": "Bolna Transfer Call",
+    "number": "SET_IN_BOLNA",
+    "use_when": "Dispute, job loss or hardship, cannot pay by 4 January, upset, or asks for a person. Not used on browser calls."
+  }
+}
