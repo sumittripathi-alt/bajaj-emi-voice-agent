@@ -250,3 +250,30 @@ U: 30 दिसंबर के एक दिन पहले शाम के 7
 A: धन्यवाद, मैं इसे नोट कर रही हूँ। अलविदा।
 [agent ended the call at 2:24]
 ```
+
+## Call 11 · phone call · Fail
+`e6bb62a2-2202-498d-8abb-e005bd58a8eb` · phone · English and Hindi
+
+```
+A: Hello, this is Asha, an AI assistant calling from Bajaj Finance. This call is recorded. Am I speaking with the registered customer?
+U: yes
+A: Please share your loan ID.
+U: ln three double zero three zero one
+A: L N, 3 0 0, 3 0 1. And your date of birth, please?
+U: twenty seventh february nineteen eighty six
+A: One moment.
+TOOL verify_loan 200 | SENT LN-300301, 1986-02-27 | GOT verified false
+A: The details do not match our record. Please say your date of birth once more.
+U: fifteen july nineteen ninety
+A: One moment.
+TOOL verify_loan 200 | SENT LN-300301, 1990-07-15 | GOT verified true, 12450, due 2026-12-28
+A: Thank you, Sanjay. Your EMI of twelve thousand four hundred and fifty rupees is due on Monday, twenty eighth December. Would you like to pay now, or choose a date?
+U: i will pay on thirtieth december is that fine
+U: and you were including the product
+A: Yes, it is for [interrupted]
+U: हो गए तुम लोग। पेमेंट लिंक।
+A: मैं आपकी मदद करती हूँ, अभी एक मानव सहयोगी से जोड़ती हूँ।
+A: क्या मैं बारह हजार चार सौ पचास रुपये का payment link बनाऊँ?
+TOOL Transfer Call 200 | GOT success true, transfer initiated
+[call transferred, ended at 1:20]
+```

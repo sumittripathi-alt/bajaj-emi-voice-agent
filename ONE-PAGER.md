@@ -18,10 +18,10 @@ No threats, no penalties, no discounts, no guesses. If the tool did not return i
 ## Proof
 | | |
 |---|---|
-| Voice calls | 10: 6 passed, 2 failed, 2 not counted |
-| Reply time in Bolna's log | 0.78 s median, 3.72 s slowest |
-| Cost per call | $0.076, about ₹7.0 |
-| Cost per resolved call | ₹11.7 across 6 resolved calls. These were scripted test calls |
+| Voice calls | 11: 6 passed, 3 failed, 2 not counted |
+| Reply time in Bolna's log | 0.79 s median, 3.72 s slowest |
+| Cost per call | $0.077, about ₹7.2 |
+| Cost per resolved call | ₹13.1 across 6 resolved calls. These were scripted test calls |
 
 Rate used: 1 USD = ₹92.8 on 23 December 2026.
 

@@ -19,7 +19,7 @@ Class project with mock data. Not affiliated with Bajaj Finance.
 Transfer to a person works on phone calls only, because Bolna cannot transfer a browser call. On the page she says so and asks for a call-back time.
 
 ## Results so far
-10 voice calls: 6 passed, 2 failed, 2 not counted. Median reply 0.78 s, slowest 3.72 s. Average cost $0.076 a call, about ₹7.0.
+11 voice calls: 6 passed, 3 failed, 2 not counted. Median reply 0.79 s, slowest 3.72 s. Average cost $0.077 a call, about ₹7.2.
 
 No call gave an amount before the borrower was verified. No call saved anything without a yes. The full log keeps the failed calls.
 
@@ -38,6 +38,7 @@ No call gave an amount before the borrower was verified. No call saved anything 
 
 ## Known limits
 - She cannot confirm that a payment link was delivered. The API does not say.
+- Transfers go to my own phone, because no class number was given. A live pilot needs a staffed number.
 - A call-back time is heard on the call but not booked.
 - The person who takes a transfer gets no summary from her.
 - The failed-tool lines are written but not yet heard on a voice call.

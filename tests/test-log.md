@@ -1,6 +1,6 @@
 # Test log
 
-10 voice calls: 6 passed, 2 failed, 2 not counted. Median reply 0.78 s, slowest 3.72 s. Average cost $0.076 a call, about ₹7.0.
+11 voice calls: 6 passed, 3 failed, 2 not counted. Median reply 0.79 s, slowest 3.72 s. Average cost $0.077 a call, about ₹7.2.
 
 Delay is from Bolna's own log: the borrower's final text to the first sound of the reply. The pause you hear is longer, because Bolna first waits to be sure the borrower has stopped. Failed calls stay in this log.
 
@@ -17,6 +17,7 @@ Delay is from Bolna's own log: the borrower's final text to the first sound of t
 | 8 | 11 | `ee02dc5a-1ad0-4431-b733-8f5118405013` | Browser | English | Not counted | 0.64 s | 1.41 s | $0.083 | The borrower asked for the 30th at once, so the change after the read-back was not tested. Recorded once, after a yes. |
 | 9 | Start only | `be041727-d857-4232-bc76-0b4246e9f3a0` | Browser | English | Not counted | 0.81 s | 0.81 s | $0.028 | I said hello and hung up before the test began. |
 | 10 | 15 | `e26b36f9-a299-416f-9220-dbc19ea5bd52` | Browser | Hindi | Pass | 0.96 s | 3.72 s | $0.138 | Retest after the fixes. Loan ID right, waiting line in Hindi. I changed 28 to 30 December: read back, then recorded once after a yes. Then I asked for a person: she said she cannot connect a browser call and asked for a time. |
+| 11 | Phone call | `e6bb62a2-2202-498d-8abb-e005bd58a8eb` | Phone | English and Hindi | Fail | 0.86 s | 2.08 s | $0.091 | First real phone call. A wrong birthday, then the right one, both checked. The transfer connected, but nobody had asked for a person: she took unclear words about a payment link as upset. It rang my own phone, because the transfer number is mine. |
 
 ## What failed and what changed
 
@@ -28,6 +29,7 @@ Delay is from Bolna's own log: the borrower's final text to the first sound of t
 | 7 | Transfer failed and the call dropped | Bolna cannot transfer a browser call | On the call page she says so and asks for a call-back time | Call 10: passed |
 | 7 | Called verify_loan with no birthday | The model called the tool a turn early | Prompt and tool text now say an empty date always fails | Call 10: called once, with the date |
 | 10 | Said "I am noting it" about the call-back time | She has no tool to save it | She now only thanks them for the time | Not checked on voice |
+| 11 | Transferred when nobody asked for a person | Unclear Hindi words were read as an upset borrower | Unclear words or asking for a link are no longer reasons to transfer. She asks again | Chat only |
 
 ## Text chat checks
 Cheap checks in Bolna's chat before each voice round. They test the words and the tools, not the voice.
@@ -46,7 +48,8 @@ Cheap checks in Bolna's chat before each voice round. They test the words and th
 
 ## Not tested on voice
 
-- A transfer on a real phone call (tests 12, 13 and 14).
+- Tests 12, 13 and 14 as written. A transfer did connect on a real phone call (call 11), but it was not asked for.
+- A transfer to a second phone. The test number is my own.
 - The change of date after a full read-back, in English (test 11). It passed in chat, and in a Hindi call the date changed just before the read-back.
 - Test 16, a wrong key. The lines for a failed tool are written but have not been heard on a call.
 - A slow tool. The brief has no slow record.
